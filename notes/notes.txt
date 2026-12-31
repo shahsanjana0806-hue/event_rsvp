@@ -1,0 +1,253 @@
+project name: Event RSVP 
+models:
+-user
+-event
+-guest
+-invitation
+-registration
+-RSVP_response
+-Attendence
+==============================================================================================================
+technology:MERN
+Role wise functionality:
+Functionality	Admin	Organizer	Guest
+Create Event	—	✓	—
+Manage Events	✓	Own events	—
+Share Invitation	—	✓	—
+RSVP Response	View	View	✓
+Guest Registration	View	Manage	✓
+Guest List	View	✓	—
+QR Generation	—	✓	—
+QR Scanning	—	✓	—
+Attendance	View	Manage	View own status
+User Management	✓	—	—
+Reports	All events	Own events	—
+
+COLLECTION
+1)user:
+{
+  _id: ObjectId("675a10000000000000000001"),
+  name: "Admin User",
+  email: "admin@gmail.com",
+  password: "$2b$12$hashedPasswordExample",
+  role: "admin",
+  phone: "9876543210",
+  createdAt: ISODate("2026-12-01T10:00:00Z")
+}
+
+{
+  _id: ObjectId("675a10000000000000000002"),
+  name: "Rahul Sharma",
+  email: "rahul@gmail.com",
+  password: "$2b$12$hashedPasswordExample",
+  role: "organizer",
+  phone: "9876543211",
+  createdAt: ISODate("2026-12-02T10:00:00Z")
+}
+
+2)events:
+{
+  _id: ObjectId("675a20000000000000000001"),
+  organizer_id: ObjectId("675a10000000000000000002"),
+  event_name: "Annual College Fest",
+  description: "Annual cultural celebration",
+  event_date: ISODate("2027-01-15T00:00:00Z"),
+  event_time: "10:00 AM",
+  venue: "College Auditorium",
+  capacity: 500,
+  status: "upcoming",
+  createdAt: ISODate("2026-12-03T10:00:00Z")
+}
+
+3)guests:
+{
+  _id: ObjectId("675a30000000000000000001"),
+  guest_name: "Priya Patel",
+  email: "priya@gmail.com",
+  phone: "9876543212",
+  createdAt: ISODate("2026-12-04T10:00:00Z")
+}
+
+4)invitations:
+{
+  _id: ObjectId("675a40000000000000000001"),
+  event_id: ObjectId("675a20000000000000000001"),
+  invitation_link: "https://example.com/invite/abc123",
+  createdAt: ISODate("2026-12-04T11:00:00Z"),
+  expiry_date: ISODate("2027-01-14T23:59:59Z")
+}
+
+5)registrations:
+{
+  _id: ObjectId("675a50000000000000000001"),
+  event_id: ObjectId("675a20000000000000000001"),
+  guest_id: ObjectId("675a30000000000000000001"),
+  registration_date: ISODate("2026-12-05T10:00:00Z"),
+  registration_status: "confirmed"
+}
+
+6)rsvpResponses:
+{
+  _id: ObjectId("675a60000000000000000001"),
+  registration_id: ObjectId("675a50000000000000000001"),
+  response: "accepted",
+  response_date: ISODate("2026-12-05T10:30:00Z")
+}
+
+7)attendences:
+{
+  _id: ObjectId("675a80000000000000000001"),
+  registration_id: ObjectId("675a50000000000000000001"),
+  verified_by: ObjectId("675a10000000000000000002"),
+  check_in_time: ISODate("2027-01-15T04:30:00Z"),
+  attendance_status: "present"
+}
+
+
+=============================================================================================================
+
+frontend/
+│
+├── public/
+│   ├── images/
+│   └── favicon.ico
+│
+├── src/
+│   │
+│   ├── assets/
+│   │   ├── images/
+│   │   ├── icons/
+│   │   └── styles/
+│   │
+│   ├── components/
+│   │   ├── common/
+│   │   │   ├── Navbar.jsx
+│   │   │   ├── Sidebar.jsx
+│   │   │   ├── Footer.jsx
+│   │   │   ├── Button.jsx
+│   │   │   ├── Modal.jsx
+│   │   │   ├── Loader.jsx
+│   │   │   └── ProtectedRoute.jsx
+│   │   │
+│   │   ├── events/
+│   │   │   ├── EventCard.jsx
+│   │   │   ├── EventForm.jsx
+│   │   │   └── EventDetails.jsx
+│   │   │
+│   │   ├── guests/
+│   │   │   ├── GuestCard.jsx
+│   │   │   └── GuestTable.jsx
+│   │   │
+│   │
+│   ├── pages/
+│   │   ├── admin/
+│   │   │   ├── AdminLogin.jsx
+│   │   │   ├── AdminDashboard.jsx
+│   │   │   ├── ManageUsers.jsx
+│   │   │   ├── ManageEvents.jsx
+│   │   │   └── Reports.jsx
+│   │   │
+│   │   ├── organizer/
+│   │   │   ├── OrganizerLogin.jsx
+│   │   │   ├── OrganizerRegister.jsx
+│   │   │   ├── OrganizerDashboard.jsx
+│   │   │   ├── CreateEvent.jsx
+│   │   │   ├── MyEvents.jsx
+│   │   │   ├── EditEvent.jsx
+│   │   │   ├── ShareInvitation.jsx
+│   │   │   ├── RSVPResponses.jsx
+│   │   │   ├── GuestRegistration.jsx
+│   │   │   ├── GuestList.jsx
+│   │   │   └── Attendance.jsx
+│   │   │
+│   │   └── guest/
+│   │       ├── EventInvitation.jsx
+│   │       ├── GuestRegistration.jsx
+│   │       ├── RSVPResponse.jsx
+│   │       ├── Confirmation.jsx
+│   │       ├── MyEvents.jsx
+│   │
+│   ├── layouts/
+│   │   ├── AdminLayout.jsx
+│   │   ├── OrganizerLayout.jsx
+│   │   └── GuestLayout.jsx
+│   │
+│   ├── services/
+│   │   ├── api.js
+│   │   ├── authService.js
+│   │   ├── eventService.js
+│   │   ├── guestService.js
+│   │   ├── rsvpService.js
+│   │   └── qrService.js
+│   │
+│   ├── context/
+│   │   └── AuthContext.jsx
+│   │
+│   ├── hooks/
+│   ├── routes/
+│   │   └── AppRoutes.jsx
+│   │
+│   ├── App.jsx
+│   └── main.jsx
+│
+├── package.json
+└── .env
+
+==============================================================================================================
+back end/
+│
+├── config/
+│   └── db.js
+│
+├── models/
+│   ├── User.js
+│   ├── Event.js
+│   ├── Guest.js
+│   ├── Invitation.js
+│   ├── Registration.js
+│   ├── RSVPResponse.js
+│   └── Attendance.js
+│
+├── controllers/
+│   ├── authController.js
+│   ├── userController.js
+│   ├── eventController.js
+│   ├── guestController.js
+│   ├── invitationController.js
+│   ├── registrationController.js
+│   ├── rsvpController.js
+│   └── attendanceController.js
+│
+├── routes/
+│   ├── authRoutes.js
+│   ├── userRoutes.js
+│   ├── eventRoutes.js
+│   ├── guestRoutes.js
+│   ├── invitationRoutes.js
+│   ├── registrationRoutes.js
+│   ├── rsvpRoutes.js
+│   └── attendanceRoutes.js
+│
+├── middleware/
+│   ├── authMiddleware.js
+│   ├── roleMiddleware.js
+│   ├── errorMiddleware.js
+│   └── uploadMiddleware.js
+│
+├── services/
+│   ├── invitationService.js
+│   ├── qrService.js
+│   └── emailService.js
+│
+├── utils/
+│   ├── generateToken.js
+│   ├── generateQR.js
+│   └── sendResponse.js
+│
+├── uploads/
+│
+├── .env
+├── .gitignore
+├── server.js
+└── package.json
+
